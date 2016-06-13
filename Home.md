@@ -41,6 +41,107 @@ Factotum factfiles must adhere to [this self describing JSON schema](https://git
 task is considered a success and the job will continue. If a task returns a code in the list specified by "terminateJobWithSuccess" the job will finish running the jobs it's currently running, and break out of the job early
 without considering the job a failure. If a return code is encountered that is not present in either "continueJob" or "terminateJobWithSuccess" the task is regarded as erroring, and the job will exit as an error after any other running tasks complete. 
 
+## Using variables
+
+Factotum supports variables in the majority of field values (for example, for task arguments). Variables are in
+the form `{{ variable_name }}` as in [this example](). Nested variables are also possible, for example the following:
+
+```{json}
+"arguments": "{{ snowplow.message }}"
+```
+
+will replace "arguments" with whatever is defined in the "snowplow" object as "message". If no JSON is supplied the task is assumed to contain no variables.
+
+These variables are given to Factotum via the `--env JSON` option. In the nested example, we could run Factotum with the following options `--env '{"snowplow":{ "message":"hello world" }}'` to pass "hello world" as the argument to the task.
+
+Variable substitution works using [mustache](https://mustache.github.io/) - any valid mustache is valid for Factotum jobs - providing it appears inside a task's fields (the whole file is *not* templated).
+
+## Starting from arbitrary point
+
+Factotum 0.2.0 includes functionality to (re)start a job from a given point, allowing you to skip tasks that have already been run.
+
+This functionality is provided using the "--start" (or "-s") command line option. Given the Factfile below:
+
+```{json}
+{
+   "schema":"iglu:com.snowplowanalytics.factotum/factfile/jsonschema/1-0-0",
+   "data":{
+      "name":"echo order demo",
+      "tasks":[
+         {
+            "name":"echo alpha",
+            "executor":"shell",
+            "command":"echo",
+            "arguments":[
+               "alpha"
+            ],
+            "dependsOn":[
+
+            ],
+            "onResult":{
+               "terminateJobWithSuccess":[
+
+               ],
+               "continueJob":[
+                  0
+               ]
+            }
+         },
+         {
+            "name":"echo beta",
+            "executor":"shell",
+            "command":"echo",
+            "arguments":[
+               "beta"
+            ],
+            "dependsOn":[
+               "echo alpha"
+            ],
+            "onResult":{
+               "terminateJobWithSuccess":[
+
+               ],
+               "continueJob":[
+                  0
+               ]
+            }
+         },
+         {
+            "name":"echo omega",
+            "executor":"shell",
+            "command":"echo",
+            "arguments":[
+               "and omega!"
+            ],
+            "dependsOn":[
+               "echo beta"
+            ],
+            "onResult":{
+               "terminateJobWithSuccess":[
+
+               ],
+               "continueJob":[
+                  0
+               ]
+            }
+         }
+      ]
+   }
+}
+```
+
+You can start from the "echo beta" task using the following:
+
+```{bash}
+$ factotum samples/echo.factotum --start "echo beta"
+```
+
+Which skips the task "echo alpha", and starts from "echo beta".
+
+In more complicated DAGs, there are some tasks which cannot currently be the starting point for jobs. Resuming a job from such tasks would be ambiguous, typically because the DAG has parallel execution branches and a single start point does not tell Factotum enough about the start state of all of the branches.
+
+This edge case is discussed in https://github.com/snowplow/factotum/issues/54
+
 # Logging
 
 A more verbose log is created under `.factotum/factotum.log` in the working directory in which factotum was invoked. If this directory is not-writable factotum will fail to run. 
@@ -51,5 +152,4 @@ This list is not exhaustive, but everything listed here will be fixed soon.
 
 * Tasks cannot "forward reference" each other with dependencies - #31
 * In some cases, factotum will execute jobs with a sub-optimal order - #30
-* Factfiles do not support variables
 * Factotum only really supports Linux - #29
