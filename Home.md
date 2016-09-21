@@ -56,7 +56,7 @@ These variables are given to Factotum via the `--env JSON` option. In the nested
 
 Variable substitution works using [mustache](https://mustache.github.io/) - any valid mustache is valid for Factotum jobs - providing it appears inside a task's fields (the whole file is *not* templated).
 
-## Starting from arbitrary point
+## Starting from an arbitrary point
 
 Factotum 0.2.0 includes functionality to (re)start a job from a given point, allowing you to skip tasks that have already been run.
 
