@@ -7,7 +7,7 @@
 * Set up a vagrant box and ssh into it - `vagrant up && vagrant ssh`
    * This will take a few minutes
 * `cd /vagrant`
-* Compile and run a demo - `cargo run -- samples/echo.factotum` 
+* Compile and run a demo - `cargo run -- samples/echo.factfile` 
 
 ## Using stable rust without vagrant 
 
@@ -15,7 +15,7 @@
    * on Linux/Mac - `curl -sSf https://static.rust-lang.org/rustup.sh | sh`
 * Clone this repository - `git clone git@github.com:snowplow/factotum.git`
 * `cd factotum`
-* Compile and run a demo - `cargo run -- samples/echo.factotum` 
+* Compile and run a demo - `cargo run -- samples/echo.factfile` 
 
 # Creating a job
 
@@ -133,7 +133,7 @@ This functionality is provided using the "--start" (or "-s") command line option
 You can start from the "echo beta" task using the following:
 
 ```{bash}
-$ factotum samples/echo.factotum --start "echo beta"
+$ factotum samples/echo.factfile --start "echo beta"
 ```
 
 Which skips the task "echo alpha", and starts from "echo beta".
