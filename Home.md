@@ -7,7 +7,7 @@
 * Set up a vagrant box and ssh into it - `vagrant up && vagrant ssh`
    * This will take a few minutes
 * `cd /vagrant`
-* Compile and run a demo - `cargo run -- samples/echo.factfile` 
+* Compile and run a demo - `cargo run -- run samples/echo.factfile` 
 
 ## Using stable rust without vagrant 
 
@@ -15,7 +15,7 @@
    * on Linux/Mac - `curl -sSf https://static.rust-lang.org/rustup.sh | sh`
 * Clone this repository - `git clone git@github.com:snowplow/factotum.git`
 * `cd factotum`
-* Compile and run a demo - `cargo run -- samples/echo.factfile` 
+* Compile and run a demo - `cargo run -- run samples/echo.factfile` 
 
 # Creating a job
 
@@ -58,7 +58,7 @@ Variable substitution works using [mustache](https://mustache.github.io/) - any 
 
 ## Starting from an arbitrary point
 
-Factotum 0.2.0 includes functionality to (re)start a job from a given point, allowing you to skip tasks that have already been run.
+Factotum 0.2.0+ includes functionality to (re)start a job from a given point, allowing you to skip tasks that have already been run.
 
 This functionality is provided using the "--start" (or "-s") command line option. Given the Factfile below:
 
@@ -133,7 +133,7 @@ This functionality is provided using the "--start" (or "-s") command line option
 You can start from the "echo beta" task using the following:
 
 ```{bash}
-$ factotum samples/echo.factfile --start "echo beta"
+$ factotum run samples/echo.factfile --start "echo beta"
 ```
 
 Which skips the task "echo alpha", and starts from "echo beta".
@@ -152,4 +152,3 @@ This list is not exhaustive, but everything listed here will be fixed soon.
 
 * Tasks cannot "forward reference" each other with dependencies - #31
 * In some cases, factotum will execute jobs with a sub-optimal order - #30
-* Factotum only really supports Linux - #29
