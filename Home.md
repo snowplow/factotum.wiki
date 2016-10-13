@@ -146,7 +146,11 @@ This edge case is discussed in https://github.com/snowplow/factotum/issues/54
 
 A more verbose log is created under `.factotum/factotum.log` in the working directory in which factotum was invoked. If this directory is not-writable factotum will fail to run. 
 
-# Current limitiations
+# Webhooks
+
+See [here](https://github.com/snowplow/factotum/wiki/Webhooks) for more information on the webhook format & details used by Factotum.
+
+# Current limitations
 
 This list is not exhaustive, but everything listed here will be fixed soon. 
 
