@@ -42,7 +42,7 @@ Factotum updates are a single self describing event:
       "properties": {
         "version": {
           "type": "string",
-          "pattern": "\\d+\\.\\d+\\.\\d+-.*"
+          "pattern": "\\d+\\.\\d+\\.\\d+-?.*"
         }
       },
       "required": [
@@ -134,28 +134,42 @@ Here's a sample of the JSON Factotum will `POST` to your webhook.
 
 ```{json}
 {
-  "schema":"iglu:com.snowplowanalytics.factotum/job_update/jsonschema/1-0-0",
-  "data":{
-    "jobName":"echo order demo",
-    "jobReference":"45552237d359a442c46ea304b7030609364161a0a5a9bbeb33792d56d19c2a26",
-    "runReference":"61c578f620596a1355aa7643f746bc04deba82630904fac831f35d8096464640",
-    "factfile":"ewogICAgInNjaGVtYSI6ICJpZ2x1OmNvbS5zbm93cGxvd2FuYWx5dGljcy5mYWN0b3R1bS9mYWN0ZmlsZS9qc29uc2NoZW1hLzEtMC0wIiwKICAgICJkYXRhIjogewogICAgICAgICJuYW1lIjogImVjaG8gb3JkZXIgZGVtbyIsCiAgICAgICAgInRhc2tzIjogWwogICAgICAgICAgICB7CiAgICAgICAgICAgICAgICAibmFtZSI6ICJlY2hvIGFscGhhIiwKICAgICAgICAgICAgICAgICJleGVjdXRvciI6ICJzaGVsbCIsCiAgICAgICAgICAgICAgICAiY29tbWFuZCI6ICJlY2hvIiwKICAgICAgICAgICAgICAgICJhcmd1bWVudHMiOiBbICJhbHBoYSIgXSwKICAgICAgICAgICAgICAgICJkZXBlbmRzT24iOiBbXSwKICAgICAgICAgICAgICAgICJvblJlc3VsdCI6IHsKICAgICAgICAgICAgICAgICAgICAidGVybWluYXRlSm9iV2l0aFN1Y2Nlc3MiOiBbIDMgXSwKICAgICAgICAgICAgICAgICAgICAiY29udGludWVKb2IiOiBbIDAgXQogICAgICAgICAgICAgICAgfQogICAgICAgICAgICB9CiAgICAgICAgXQogICAgfQp9Cg==",
-    "applicationContext":{
-      "version":"0.3.0"
+  "schema": "iglu:com.snowplowanalytics.factotum/job_update/jsonschema/1-0-0",
+  "data": {
+    "jobName": "echo order demo",
+    "jobReference": "89116d60c592d62068862ef88aa5cd400e195e5d2311ddc564ab5d00b617624e",
+    "runReference": "e77eb3e0377eb3462b3ecf90e3afd07034cf80da981ede9a3b8d50a2c28ec8f0",
+    "factfile": "ewogICAgInNjaGVtYSI6ICJpZ2x1OmNvbS5zbm93cGxvd2FuYWx5dGljcy5mYWN0b3R1bS9mYWN0ZmlsZS9qc29uc2NoZW1hLzEtMC0wIiwKICAgICJkYXRhIjogewogICAgICAgICJuYW1lIjogImVjaG8gb3JkZXIgZGVtbyIsCiAgICAgICAgInRhc2tzIjogWwogICAgICAgICAgICB7CiAgICAgICAgICAgICAgICAibmFtZSI6ICJlY2hvIGFscGhhIiwKICAgICAgICAgICAgICAgICJleGVjdXRvciI6ICJzaGVsbCIsCiAgICAgICAgICAgICAgICAiY29tbWFuZCI6ICJlY2hvIiwKICAgICAgICAgICAgICAgICJhcmd1bWVudHMiOiBbICJhbHBoYSIgXSwKICAgICAgICAgICAgICAgICJkZXBlbmRzT24iOiBbXSwKICAgICAgICAgICAgICAgICJvblJlc3VsdCI6IHsKICAgICAgICAgICAgICAgICAgICAidGVybWluYXRlSm9iV2l0aFN1Y2Nlc3MiOiBbIDMgXSwKICAgICAgICAgICAgICAgICAgICAiY29udGludWVKb2IiOiBbIDAgXQogICAgICAgICAgICAgICAgfQogICAgICAgICAgICB9LAogICAgICAgICAgICB7CiAgICAgICAgICAgICAgICAibmFtZSI6ICJlY2hvIGJldGEiLAogICAgICAgICAgICAgICAgImV4ZWN1dG9yIjogInNoZWxsIiwKICAgICAgICAgICAgICAgICJjb21tYW5kIjogImVjaG8iLAogICAgICAgICAgICAgICAgImFyZ3VtZW50cyI6IFsgImJldGEiIF0sCiAgICAgICAgICAgICAgICAiZGVwZW5kc09uIjogWyAiZWNobyBhbHBoYSIgXSwKICAgICAgICAgICAgICAgICJvblJlc3VsdCI6IHsKICAgICAgICAgICAgICAgICAgICAidGVybWluYXRlSm9iV2l0aFN1Y2Nlc3MiOiBbIDMgXSwKICAgICAgICAgICAgICAgICAgICAiY29udGludWVKb2IiOiBbIDAgXQogICAgICAgICAgICAgICAgfQogICAgICAgICAgICB9LAogICAgICAgICAgICB7CiAgICAgICAgICAgICAgICAibmFtZSI6ICJlY2hvIG9tZWdhIiwKICAgICAgICAgICAgICAgICJleGVjdXRvciI6ICJzaGVsbCIsCiAgICAgICAgICAgICAgICAiY29tbWFuZCI6ICJlY2hvIiwKICAgICAgICAgICAgICAgICJhcmd1bWVudHMiOiBbICJhbmQgb21lZ2EhIiBdLAogICAgICAgICAgICAgICAgImRlcGVuZHNPbiI6IFsgImVjaG8gYmV0YSIgXSwKICAgICAgICAgICAgICAgICJvblJlc3VsdCI6IHsKICAgICAgICAgICAgICAgICAgICAidGVybWluYXRlSm9iV2l0aFN1Y2Nlc3MiOiBbIDMgXSwKICAgICAgICAgICAgICAgICAgICAiY29udGludWVKb2IiOiBbIDAgXQogICAgICAgICAgICAgICAgfQogICAgICAgICAgICB9CiAgICAgICAgXQogICAgfQp9Cg==",
+    "applicationContext": {
+      "version": "0.3.0"
     },
-    "runState":"COMPLETED",
-    "startTime":"2016-10-12T11:58:59.704639331+00:00",
-    "runDuration":"PT0.801432008S",
-    "taskStates":[
+    "runState": "COMPLETED",
+    "startTime": "2016-10-13T13:46:49.001109575+00:00",
+    "runDuration": "PT1.847529443S",
+    "taskStates": [
       {
-        "taskName":"echo alpha",
-        "state":"COMPLETED",
-        "started":"2016-10-12T11:58:59.707614719+00:00",
-        "duration":"PT0.002515571S",
-        "stdout":"alpha",
-        "stderr":null,
-        "returnCode":0,
-        "errorMessage":null
+        "duration": "PT0.002371592S",
+        "returnCode": 0,
+        "started": "2016-10-13T13:46:49.001385064+00:00",
+        "state": "COMPLETED",
+        "stdout": "alpha",
+        "taskName": "echo alpha"
+      },
+      {
+        "duration": "PT0.002340387S",
+        "returnCode": 0,
+        "started": "2016-10-13T13:46:49.004452530+00:00",
+        "state": "COMPLETED",
+        "stdout": "beta",
+        "taskName": "echo beta"
+      },
+      {
+        "duration": "PT0.001891810S",
+        "returnCode": 0,
+        "started": "2016-10-13T13:46:49.007247325+00:00",
+        "state": "COMPLETED",
+        "stdout": "and omega!",
+        "taskName": "echo omega"
       }
     ]
   }
