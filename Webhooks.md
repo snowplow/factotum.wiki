@@ -162,8 +162,30 @@ Here's a sample of the JSON Factotum will `POST` to your webhook.
 }
 ```
 
+## Field glossary
 
-
+| Field                | Notes                                           |
+|:---------------------|:------------------------------------------------|
+| `schema`             | Self describing event wrapper                   |
+| `data`               | Self describing event wrapper                   |
+| `data.jobName`       | The name of the job, as it appears in the Factfile| 
+| `data.jobReference`  | An ID unique to the Factfile for this job       |
+| `data.runReference`  | A globally unique ID for this run               |
+| `data.factfile`      | A base64 encoded copy of the Factfile that's running |
+| `data.applicationContext.version` | The version of Factotum that's executing the job |
+| `data.runState`      | The current state of the job. This can be `WAITING`,`RUNNING`,`COMPLETED` or `FAILED`|
+| `data.startTime`     | The time the job started, in RFC 3339 format |
+| `data.runDuration`   | The running time of the job so far in RFC 3339 duration format |
+| `data.taskStates`    | An array of information on the state of each task |
+| `data.taskStates[_].taskName` | The name of the task, as it appears in the Factfile |
+| `data.taskStates[_].state` | The current state of the task. This can be `WAITING`,`RUNNING`,`COMPLETED`,`FAILED` or `SKIPPED` |
+| `data.taskStates[_].started` | Optional. The RFC 3339 start time of the task |
+| `data.taskStates[_].duration` | Optional. The RFC 3339 duration of the task |
+| `data.taskStates[_].stdout` | Optional. The output of the task to `stdout` |
+| `data.taskStates[_].stderr` | Optional. The output of the task to `stderr` |
+| `data.taskStates[_].returnCode` | Optional. The return code of the task |
+| `data.taskStates[_].errorMessage` | Optional. The reason the task failed, or was skipped |
+ 
 # Retry behaviour
 
 If your endpoint is unavailable or doesn't return `200`, Factotum will attempt to send each update three times with a random back-off period of up to one minute between.
