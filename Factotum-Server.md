@@ -4,7 +4,7 @@
 
 # General Usage
 
-* [USER GUIDE](https://github.com/snowplow/factotum-server/wiki/Server-User-Guide)
+* [USER GUIDE](https://github.com/snowplow/factotum/wiki/Server-User-Guide)
 
 ## User quickstart
 
@@ -26,10 +26,10 @@ host> ./factotum-server --help
 
 For setting up or maintaining/upgrading an existing installation.
 
-* [DEVOPS GUIDE](https://github.com/snowplow/factotum-server/wiki/Server-DevOps-Guide)
+* [DEVOPS GUIDE](https://github.com/snowplow/factotum/wiki/Server-DevOps-Guide)
 
 # Developers
 
 We welcome contributions! For developers looking to hack on Factotum Server, this guide is for you.
 
-* [DEVELOPER GUIDE](https://github.com/snowplow/factotum-server/wiki/Server-Developer-Guide)
+* [DEVELOPER GUIDE](https://github.com/snowplow/factotum/wiki/Server-Developer-Guide)
