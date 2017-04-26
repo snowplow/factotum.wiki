@@ -4,7 +4,7 @@
 
 # General Usage
 
-* [USER GUIDE](https://github.com/snowplow/factotum/wiki/Server-User-Guide)
+* [USER GUIDE](https://github.com/snowplow/factotum/wiki/Factotum-Server-User-Guide)
 
 ## User quickstart
 
