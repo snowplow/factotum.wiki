@@ -1,6 +1,6 @@
 ## Overview
 
-`factotum-server` is a web server enabling the scheduling and concurrent execution of Factotum jobs.
+[Factotum Server](https://github.com/snowplow/factotum-server) is a job server as a web service. Enables the scheduling and concurrent execution of Factotum jobs.
 
 # General Usage
 
@@ -22,14 +22,8 @@ host> unzip factotum_server_0.1.0_darwin_x86_64.zip
 host> ./factotum-server --help
 ```
 
-# DevOps and Systems Administrators
-
-For setting up or maintaining/upgrading an existing installation.
-
-* [DEVOPS GUIDE](https://github.com/snowplow/factotum/wiki/Server-DevOps-Guide)
-
 # Developers
 
-We welcome contributions! For developers looking to hack on Factotum Server, this guide is for you.
+Factotum Server is written in **[Rust](https://www.rust-lang.org/)**. We welcome contributions!
 
-* [DEVELOPER GUIDE](https://github.com/snowplow/factotum/wiki/Server-Developer-Guide)
+Please see the [README](https://github.com/snowplow/factotum-server/blob/master/README.md#developer-quickstart) for developer quickstart instructions.
