@@ -58,11 +58,11 @@ Consul is used as a persistence layer to track state of job requests that is com
 ```
 
 In addition to the original job request, the other fields associated with an entry are:
-- `state`: Can be one of `QUEUED`, `WORKING`, or `DONE`
+- `state`: One of `QUEUED`, `WORKING`, or `DONE`
   - If an entry is `QUEUED` or `WORKING`, then any new job requests will not be accepted by the server
   - Only jobs that have completed (`DONE`) or have never run before are valid
-- `lastRunFrom`: The Consul server ID that last updated the entry of the last job run
-- `lastOutcome`: The outcome of the last run, one of `WAITING`, `RUNNING`, `SUCCEEDED`, or `FAILED`
+- `lastRunFrom`: The Consul server id that last updated the entry of the last job run
+- `lastOutcome`: Outcome of the last run `WAITING`, `RUNNING`, `SUCCEEDED`, or `FAILED`
 
 ## Scheduling
 A "worker queue" model is used for scheduling:
