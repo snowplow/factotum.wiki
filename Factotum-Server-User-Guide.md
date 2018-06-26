@@ -23,6 +23,7 @@ All other args are optional and have predefined defaults, as listed in the table
 | `consul-ip=<address>` | `127.0.0.1` | Specify IP address for Consul server agent.
 | `consul-port=<number>` | `8500` | Specify port number for Consul server agent.
 | `consul-namespace=<namespace>` | `com.snowplowanalytics/factotum` | Specify namespace of job references stored in Consul persistence.
+| `max-stdouterr-size=<bytes>` | `10000` | The maximum size of the individual stdout/err sent via the webhook functions for job updates.
 
 ## Server Modes
 The server currently has two modes of operation: `run` and `drain`:
