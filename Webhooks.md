@@ -4,6 +4,10 @@ As of version 0.3.0, Factotum supports streaming job information over HTTP. No c
 
 ```factotum run <your Factfile> --webhook "http://my-collector.com"```
 
+As of version 0.5.0, Factotum supports varying the size of the Webhook `stdout` and `stderr` fields from the default `10_000` characters.
+
+```factotum run <your Factfile> --webhook "http://my-collector.com" --max-stdouterr-size 20000```
+
 # When updates are sent to the webhook
 
 Updates are sent when the state of the job changes:
