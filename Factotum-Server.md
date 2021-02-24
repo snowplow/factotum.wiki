@@ -12,13 +12,13 @@ Assuming you are running on **64 bit**:
 
 ```{bash}
 # Linux
-host> wget http://dl.bintray.com/snowplow/snowplow-generic/factotum_server_0.1.0_linux_x86_64.zip
-host> unzip factotum_server_0.1.0_linux_x86_64.zip
+host> wget https://github.com/snowplow/factotum-server/releases/download/0.3.0/factotum_server_0.3.0_linux_x86_64.zip
+host> unzip factotum_server_0.3.0_linux_x86_64.zip
 host> ./factotum-server --help
 
 # macOS
-host> wget http://dl.bintray.com/snowplow/snowplow-generic/factotum_server_0.1.0_darwin_x86_64.zip
-host> unzip factotum_server_0.1.0_darwin_x86_64.zip
+host> wget https://github.com/snowplow/factotum-server/releases/download/0.3.0/factotum_server_0.3.0_darwin_x86_64.zip
+host> unzip factotum_server_0.3.0_darwin_x86_64.zip
 host> ./factotum-server --help
 ```
 
